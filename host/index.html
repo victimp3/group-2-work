@@ -1,657 +1,591 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Group 2 · Ticket guidance</title>
-  <style>
-    /* ── Reset & Base ─────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    :root {
-      --navy:       #0d1f35;
-      --navy-light: #1e293b;
-      --blue:       #1461bb;
-      --blue-soft:  #edf4fc;
-      --green:      #15803d;
-      --green-soft: #f0fdf4;
-      --amber:      #d97706;
-      --amber-soft: #fffbeb;
-      --red:        #dc2626;
-      --red-soft:   #fef2f2;
-      --white:      #ffffff;
-      --slate-50:   #f8fafc;
-      --slate-100:  #f1f5f9;
-      --slate-200:  #e2e8f0;
-      --slate-300:  #cbd5e1;
-      --slate-600:  #475569;
-      --slate-800:  #1e293b;
-      --radius:     16px;
-      --shadow:     0 4px 20px rgba(13, 31, 53, 0.08);
-    }
+    <meta name="theme-color" content="#294776">
 
-    html, body {
-      height: 100%;
-      width: 100%;
-      background: var(--slate-50);
-      color: var(--navy);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      font-size: 17px;
-    }
+    <title data-i18n="documentTitle">Ticket Guidance Kiosk</title>
 
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* ── Header ───────────────────────────────────────────────────── */
-    header {
-      background: var(--navy);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      height: 64px;
-      flex-shrink: 0;
-      gap: 16px;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-logo {
-      width: 36px;
-      height: 36px;
-      background: var(--blue);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .header-logo svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--white);
-    }
-
-    header h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .header-statuses {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Reader Status Badge */
-    .reader-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      white-space: nowrap;
-    }
-
-    /* Network Status Pill */
-    #network {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      transition: background 0.3s;
-      white-space: nowrap;
-    }
-
-    #network::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: var(--slate-300);
-      transition: background 0.3s;
-    }
-
-    #network[data-ok="true"] { background: rgba(34, 197, 94, 0.22); }
-    #network[data-ok="true"]::before { background: #4ade80; }
-    #network[data-ok="false"] { background: rgba(239, 68, 68, 0.25); }
-    #network[data-ok="false"]::before { background: #f87171; }
-
-    /* ── Main Unified Kiosk View ──────────────────────────────────── */
-    main {
-      flex: 1;
-      padding: 20px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-    }
-
-    .kiosk-card {
-      width: 100%;
-      max-width: 960px;
-      background: var(--white);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px 28px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Top Heading */
-    .kiosk-header {
-      text-align: center;
-    }
-
-    .kiosk-title {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.4px;
-      line-height: 1.15;
-    }
-
-    .kiosk-subtitle {
-      font-size: 0.92rem;
-      color: var(--slate-600);
-      margin-top: 4px;
-    }
-
-    /* ── SVG Seating Map ──────────────────────────────────────────── */
-    .map-container {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      background: var(--slate-50);
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
-      padding: 8px;
-    }
-
-    svg {
-      width: 100%;
-      max-width: 740px;
-      height: auto;
-      max-height: 48vh;
-      display: block;
-    }
-
-    .seat-group {
-      cursor: default;
-    }
-
-    .seat-rect {
-      fill: var(--white);
-      stroke: var(--slate-300);
-      stroke-width: 2;
-      transition: fill 0.2s, stroke 0.2s;
-    }
-
-    /* Highlighted Seat */
-    rect.selected {
-      fill: #ffe172 !important;
-      stroke: var(--navy) !important;
-      stroke-width: 3 !important;
-    }
-
-    /* Route Path */
-    #route {
-      fill: none;
-      stroke: var(--blue);
-      stroke-width: 6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 10 6;
-    }
-
-    /* ── Legend ───────────────────────────────────────────────────── */
-    .map-legend {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      font-size: 0.82rem;
-      color: var(--slate-600);
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-
-    .legend-swatch {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-    }
-
-    .legend-swatch.route {
-      background: var(--blue);
-      border-radius: 999px;
-      height: 4px;
-      width: 22px;
-    }
-
-    /* ── Status & Action Bar ──────────────────────────────────────── */
-    .guide-card {
-      border-radius: 12px;
-      border: 2px solid var(--slate-200);
-      border-left: 6px solid var(--slate-300);
-      padding: 12px 18px;
-      background: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.3s, background 0.3s;
-    }
-
-    .guide-card[data-state="ready"]   { border-left-color: var(--blue);  background: var(--blue-soft); }
-    .guide-card[data-state="success"] { border-left-color: var(--green); background: var(--green-soft); }
-    .guide-card[data-state="unknown"] { border-left-color: var(--amber); background: var(--amber-soft); }
-    .guide-card[data-state="error"]   { border-left-color: var(--red);   background: var(--red-soft); }
-
-    .guide-content {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .guide-col {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .guide-col.status-col {
-      flex: 1.2;
-    }
-
-    .guide-col.action-col {
-      flex: 1.4;
-    }
-
-    .guide-label, .next-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--slate-600);
-    }
-
-    #guide {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--navy);
-    }
-
-    #next-action {
-      font-size: 0.88rem;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--slate-600);
-    }
-
-    .guide-divider {
-      width: 1px;
-      height: 36px;
-      background: var(--slate-300);
-      flex-shrink: 0;
-    }
-
-    /* Clear Button — Warm Amber color, completely distinct from dark stage */
-    #clear-ticket {
-      background: var(--amber);
-      color: var(--white);
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font: 700 0.95rem system-ui, sans-serif;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
-      transition: background 0.2s, transform 0.1s;
-      white-space: nowrap;
-      min-height: 48px;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
-
-    #clear-ticket:hover { background: #b45309; }
-    #clear-ticket:active { transform: scale(0.97); }
-    #clear-ticket:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
-    #clear-ticket .btn-icon { font-size: 1.15em; }
-
-    /* ── Footer ───────────────────────────────────────────────────── */
-    footer {
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--slate-600);
-      padding: 8px 16px 12px;
-    }
-  </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-  <!-- ── Header ──────────────────────────────────────────────────── -->
-  <header>
-    <div class="header-brand">
-      <div class="header-logo">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M2 9a2 2 0 0 1 0-4V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 0 1 0 4v1a2 2 0 0 1 0 4v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 0-4V9z"/>
-        </svg>
-      </div>
-      <h1>Group 2 · Ticket Guidance</h1>
+    <div class="app-shell">
+
+        <!-- =====================================
+             TOP HEADER
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="status-dot"></span>
+
+                <span data-i18n="brand">
+                    TICKET GUIDANCE
+                </span>
+            </div>
+
+            <nav
+                class="language-switcher"
+                aria-label="Language selection"
+                data-i18n-aria-label="languageLabel">
+
+                <button
+                    type="button"
+                    class="lang-btn active"
+                    data-lang="en"
+                    aria-pressed="true">
+                    EN
+                </button>
+
+                <button
+                    type="button"
+                    class="lang-btn"
+                    data-lang="et"
+                    aria-pressed="false">
+                    EST
+                </button>
+
+                <button
+                    type="button"
+                    class="lang-btn"
+                    data-lang="ru"
+                    aria-pressed="false">
+                    RU
+                </button>
+
+            </nav>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main>
+
+
+            <!-- =================================
+                 SCREEN 1: HOME / TICKET SCANNING
+            ================================== -->
+
+            <section
+                class="screen home-screen"
+                id="homeScreen">
+
+                <div class="home-content">
+
+                    <h1
+                        class="home-title"
+                        data-i18n="homeTitle">
+                        Find Your Seat
+                    </h1>
+
+
+                    <p
+                        class="home-subtitle"
+                        data-i18n="homeSubtitle">
+                        Tap your ticket or wristband to begin
+                    </p>
+
+
+                    <!-- NFC SCAN BUTTON -->
+
+                    <button
+                        type="button"
+                        class="nfc-button"
+                        id="scanButton"
+                        aria-label="Scan ticket"
+                        data-i18n-aria-label="scanHint">
+
+                        <!-- NFC ICON -->
+
+                        <svg
+                            class="nfc-icon"
+                            viewBox="0 0 120 120"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            aria-hidden="true">
+
+                            <g
+                                stroke="currentColor"
+                                stroke-width="7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <!-- NFC waves -->
+
+                                <path d="M28 44 C36 52 36 68 28 76"/>
+                                <path d="M41 34 C54 48 54 72 41 86"/>
+                                <path d="M52 24 C64 43 64 77 52 96"/>
+
+                                <!-- Ticket -->
+
+                                <rect
+                                    x="78"
+                                    y="36"
+                                    width="25"
+                                    height="48"
+                                    rx="4"
+                                    transform="rotate(-12 90.5 60)"/>
+
+                            </g>
+
+                        </svg>
+
+                    </button>
+
+
+                    <p
+                        class="scan-hint"
+                        data-i18n="scanHint">
+                        Hold your ticket or wristband near the reader
+                    </p>
+
+
+                    <!-- OR DIVIDER -->
+
+                    <div class="or-divider">
+
+                        <span data-i18n="or">OR</span>
+
+                    </div>
+
+
+                    <!-- MANUAL ENTRY BUTTON -->
+
+                    <button
+                        type="button"
+                        class="manual-button"
+                        id="manualOpen">
+
+                        <svg
+                            viewBox="0 0 48 48"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+
+                            <rect
+                                x="5"
+                                y="9"
+                                width="38"
+                                height="30"
+                                rx="5"
+                                stroke="currentColor"
+                                stroke-width="3.5"/>
+
+                            <g fill="currentColor">
+
+                                <rect x="11" y="15" width="4" height="4" rx="1"/>
+                                <rect x="19" y="15" width="4" height="4" rx="1"/>
+                                <rect x="27" y="15" width="4" height="4" rx="1"/>
+                                <rect x="35" y="15" width="3" height="4" rx="1"/>
+
+                                <rect x="11" y="23" width="4" height="4" rx="1"/>
+                                <rect x="19" y="23" width="4" height="4" rx="1"/>
+                                <rect x="27" y="23" width="4" height="4" rx="1"/>
+                                <rect x="35" y="23" width="3" height="4" rx="1"/>
+
+                                <rect x="11" y="31" width="25" height="3" rx="1"/>
+
+                            </g>
+
+                        </svg>
+
+                        <span data-i18n="manualButton">
+                            Enter seat number manually
+                        </span>
+
+                    </button>
+
+
+                    <!-- HELP BUTTON -->
+
+                    <button
+                        type="button"
+                        class="help-button"
+                        id="helpOpen">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="10"/>
+
+                            <path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5"/>
+
+                            <path d="M12 17.5h.01"/>
+
+                        </svg>
+
+                        <span data-i18n="helpButton">
+                            Need help?
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- HOME FOOTER -->
+
+                <footer class="home-footer">
+
+                    <svg
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M5 12 L17 6 L31 12 L43 6 V36 L31 42 L17 36 L5 42 Z"/>
+
+                        <path d="M17 6 V36"/>
+
+                        <path d="M31 12 V42"/>
+
+                        <path d="M24 9 V39"/>
+
+                    </svg>
+
+
+                    <p data-i18n="footerText">
+                        After we find your seat, your map will be shown
+                        on screen and you can also print it.
+                    </p>
+
+                </footer>
+
+            </section>
+
+
+
+            <!-- =================================
+                 SCREEN 2: SEATING MAP
+            ================================== -->
+
+            <section
+                class="screen map-screen"
+                id="mapScreen"
+                hidden>
+
+
+                <div class="map-card">
+
+
+                    <!-- MAP HEADER -->
+
+                    <div class="map-header">
+
+                        <h2 data-i18n="seatingPlan">
+                            SEATING PLAN
+                        </h2>
+
+
+                        <!-- MAP LEGEND -->
+
+                        <div class="map-legend">
+
+                            <div class="legend-item">
+
+                                <span class="legend-seat"></span>
+
+                                <span data-i18n="seatLegend">
+                                    Your seat
+                                </span>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span class="legend-route"></span>
+
+                                <span data-i18n="routeLegend">
+                                    Your route
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DYNAMIC SEATING MAP -->
+
+                    <div class="map-visual">
+
+                        <div
+                            id="seatMap"
+                            class="map-svg"
+                            role="img"
+                            aria-label="Seating map showing your seat and walking route">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SEAT INFORMATION -->
+
+                    <div class="seat-info">
+
+
+                        <!-- SEAT DETAILS -->
+
+                        <div class="seat-info-main">
+
+                            <span
+                                class="seat-info-label"
+                                data-i18n="yourSeat">
+                                YOUR SEAT
+                            </span>
+
+
+                            <h3 id="seatHeading"></h3>
+
+
+                            <p id="seatSummary"></p>
+
+                        </div>
+
+
+
+                        <!-- ROUTE INSTRUCTIONS -->
+
+                        <div class="route-description">
+
+                            <span
+                                class="seat-info-label"
+                                data-i18n="routeHeading">
+                                HOW TO GET THERE
+                            </span>
+
+
+                            <p id="routeText"></p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MAP ACTION BUTTONS -->
+
+                    <div class="map-actions">
+
+
+                        <!-- PRINT MAP -->
+
+                        <button
+                            type="button"
+                            id="printButton">
+
+                            <svg
+                                width="19"
+                                height="19"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                style="vertical-align: middle; margin-right: 7px;"
+                                aria-hidden="true">
+
+                                <polyline points="6 9 6 2 18 2 18 9"/>
+
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+
+                                <rect x="6" y="14" width="12" height="8"/>
+
+                            </svg>
+
+                            <span data-i18n="printButton">
+                                Print Map
+                            </span>
+
+                        </button>
+
+
+
+                        <!-- NEW TICKET -->
+
+                        <button
+                            type="button"
+                            id="newTicketButton">
+
+                            <span data-i18n="newTicketButton">
+                                New Ticket
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =====================================
+             MODAL 1: MANUAL SEAT ENTRY
+        ====================================== -->
+
+        <div
+            class="modal"
+            id="manualModal"
+            hidden
+            aria-labelledby="manualTitle">
+
+            <div class="modal-content">
+
+
+                <h2
+                    id="manualTitle"
+                    data-i18n="manualTitle">
+                    Enter Your Seat Number
+                </h2>
+
+
+                <p data-i18n="manualDescription">
+                    Enter the seat number shown on your ticket.
+                </p>
+
+
+                <form id="manualForm">
+
+                    <label
+                        for="seatInput"
+                        data-i18n="seatInputLabel">
+                        Seat number
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="seatInput"
+                        name="seat"
+                        placeholder="For example, B3"
+                        data-i18n-placeholder="seatPlaceholder"
+                        maxlength="2"
+                        autocomplete="off"
+                        aria-describedby="inputError"
+                        required>
+
+
+                    <p
+                        id="inputError"
+                        role="alert"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        id="manualSubmit"
+                        data-i18n="manualSubmit">
+                        Find My Seat
+                    </button>
+
+                </form>
+
+
+                <button
+                    type="button"
+                    id="manualCancel"
+                    data-i18n="manualCancel">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             MODAL 2: HELP
+        ====================================== -->
+
+        <div
+            class="modal"
+            id="helpModal"
+            hidden
+            aria-labelledby="helpTitle">
+
+            <div class="modal-content">
+
+
+                <h2
+                    id="helpTitle"
+                    data-i18n="helpTitle">
+                    Need help?
+                </h2>
+
+
+                <p data-i18n="helpDescription">
+                    Hold your ticket or wristband near the green reader symbol.
+                    Alternatively, enter your seat number manually.
+                </p>
+
+
+                <button
+                    type="button"
+                    id="helpClose"
+                    data-i18n="closeButton">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             NOTIFICATION
+        ====================================== -->
+
+        <div
+            id="toast"
+            class="toast"
+            role="status"
+            aria-live="polite"
+            hidden>
+        </div>
+
+
     </div>
 
-    <div class="header-statuses">
-      <div class="reader-pill">
-        <span id="reader-icon" aria-hidden="true">📡</span>
-        <span id="reader" role="status" aria-live="polite">Reader offline</span>
-      </div>
-      <p id="network" role="status" aria-live="polite">Connecting…</p>
-    </div>
-  </header>
 
-  <!-- ── Main Screen ─────────────────────────────────────────────── -->
-  <main>
-    <div class="kiosk-card">
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
-      <!-- Header -->
-      <div class="kiosk-header">
-        <h2 class="kiosk-title">Find Your Seat</h2>
-        <p class="kiosk-subtitle">Scan your RFID ticket to view your seat location and walking route</p>
-      </div>
+    <script src="script.js"></script>
 
-      <!-- Seating Map SVG (ViewBox 0 0 560 350) -->
-      <div class="map-container">
-        <svg viewBox="0 0 560 350" aria-label="Seating map with stage at front, rows A to C, center aisle, and entrance at bottom">
-
-          <!-- Stage (Dark Slate/Navy #1e293b, distinct from the amber Clear button) -->
-          <rect x="55" y="12" width="450" height="36" rx="8" fill="#1e293b" />
-          <text x="280" y="34" text-anchor="middle" dominant-baseline="middle"
-                font-size="15" font-family="system-ui, sans-serif" font-weight="800"
-                fill="#ffffff" letter-spacing="2">▶  STAGE</text>
-
-          <!-- Column Numbers -->
-          <text x="93" y="62" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" font-weight="700" fill="#94a3b8">1</text>
-          <text x="183" y="62" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" font-weight="700" fill="#94a3b8">2</text>
-          <text x="377" y="62" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" font-weight="700" fill="#94a3b8">3</text>
-          <text x="467" y="62" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" font-weight="700" fill="#94a3b8">4</text>
-
-          <!-- Row Labels -->
-          <text x="30" y="95" text-anchor="middle" dominant-baseline="middle" font-size="16" font-family="system-ui, sans-serif" font-weight="800" fill="#475569">A</text>
-          <text x="30" y="155" text-anchor="middle" dominant-baseline="middle" font-size="16" font-family="system-ui, sans-serif" font-weight="800" fill="#475569">B</text>
-          <text x="30" y="215" text-anchor="middle" dominant-baseline="middle" font-size="16" font-family="system-ui, sans-serif" font-weight="800" fill="#475569">C</text>
-
-          <!-- Center Aisle Guideline -->
-          <line x1="280" y1="56" x2="280" y2="274" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5" />
-
-          <!-- ── ROW A (y = 75, height = 40) ── -->
-          <g class="seat-group">
-            <rect id="seat-A1" class="seat-rect" x="55" y="75" width="76" height="40" rx="8" />
-            <text x="93" y="95" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">A1</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-A2" class="seat-rect" x="145" y="75" width="76" height="40" rx="8" />
-            <text x="183" y="95" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">A2</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-A3" class="seat-rect" x="339" y="75" width="76" height="40" rx="8" />
-            <text x="377" y="95" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">A3</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-A4" class="seat-rect" x="429" y="75" width="76" height="40" rx="8" />
-            <text x="467" y="95" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">A4</text>
-          </g>
-
-          <!-- ── ROW B (y = 135, height = 40) ── -->
-          <g class="seat-group">
-            <rect id="seat-B1" class="seat-rect" x="55" y="135" width="76" height="40" rx="8" />
-            <text x="93" y="155" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">B1</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-B2" class="seat-rect" x="145" y="135" width="76" height="40" rx="8" />
-            <text x="183" y="155" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">B2</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-B3" class="seat-rect" x="339" y="135" width="76" height="40" rx="8" />
-            <text x="377" y="155" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">B3</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-B4" class="seat-rect" x="429" y="135" width="76" height="40" rx="8" />
-            <text x="467" y="155" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">B4</text>
-          </g>
-
-          <!-- ── ROW C (y = 195, height = 40) ── -->
-          <g class="seat-group">
-            <rect id="seat-C1" class="seat-rect" x="55" y="195" width="76" height="40" rx="8" />
-            <text x="93" y="215" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">C1</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-C2" class="seat-rect" x="145" y="195" width="76" height="40" rx="8" />
-            <text x="183" y="215" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">C2</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-C3" class="seat-rect" x="339" y="195" width="76" height="40" rx="8" />
-            <text x="377" y="215" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">C3</text>
-          </g>
-          <g class="seat-group">
-            <rect id="seat-C4" class="seat-rect" x="429" y="195" width="76" height="40" rx="8" />
-            <text x="467" y="215" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="system-ui, sans-serif" font-weight="700" fill="#0d1f35">C4</text>
-          </g>
-
-          <!-- Route Path (starts at M 280 295 inside ENTRANCE, runs up aisle, turns to seat) -->
-          <path id="route" fill="none" stroke="#1461bb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6" />
-
-          <!-- Entrance Box (x=195 to 365, y=275 to 315; center is 280, 295) -->
-          <rect x="195" y="275" width="170" height="40" rx="8" fill="#0d1f35" />
-          <text x="280" y="295" text-anchor="middle" dominant-baseline="middle"
-                font-size="14" font-family="system-ui, sans-serif" font-weight="700"
-                fill="#ffffff" letter-spacing="1">↑  ENTRANCE</text>
-
-        </svg>
-      </div>
-
-      <!-- Legend -->
-      <div class="map-legend">
-        <div class="legend-item">
-          <div class="legend-swatch" style="background:#ffe172; border:2px solid #0d1f35;"></div>
-          Your Seat
-        </div>
-        <div class="legend-item">
-          <div class="legend-swatch route"></div>
-          Your Route
-        </div>
-      </div>
-
-      <!-- Status Bar with Integrated Clear Button -->
-      <div class="guide-card" id="guide-card" data-state="ready">
-        <div class="guide-content">
-          <div class="guide-col status-col">
-            <div class="guide-label">Status</div>
-            <p id="guide" role="status" aria-live="assertive">Scan a ticket.</p>
-          </div>
-          <div class="guide-divider"></div>
-          <div class="guide-col action-col">
-            <div class="next-label">Next step</div>
-            <p id="next-action">Wait for the host connection before scanning.</p>
-          </div>
-        </div>
-        <button id="clear-ticket" type="button">
-          <span class="btn-icon" aria-hidden="true">🔄</span>
-          Clear ticket display
-        </button>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- ── Footer ───────────────────────────────────────────────────── -->
-  <footer>Group 2 · IFI7386 · Ticket Guidance Kiosk</footer>
-
-  <!-- ── JavaScript (runs in browser) ────────────────────────────── -->
-  <script>
-    // Remember the exact host scan that the user cleared on this browser.
-    let latestTicketTime = null;
-    let clearedTicketTime = null;
-    let currentState = null;
-    let hostAvailable = false;
-
-    function removeRoute() {
-      document.getElementById('route').setAttribute('d', '');
-      const selectedSeats = document.querySelectorAll('.selected');
-      for (const seat of selectedSeats) {
-        seat.classList.remove('selected');
-      }
-    }
-
-    function clearTicket() {
-      clearedTicketTime = latestTicketTime;
-      if (hostAvailable && currentState !== null) {
-        showTicket(currentState);
-      } else {
-        showHostError();
-      }
-    }
-    document.getElementById('clear-ticket').addEventListener('click', clearTicket);
-
-    function drawRoute(seatId) {
-      const seat = document.getElementById('seat-' + seatId);
-      if (seat === null) {
-        return;
-      }
-      seat.classList.add('selected');
-      // Number converts an HTML attribute (text) into a number for arithmetic.
-      // Each seat is 76px wide and 40px high. Center offset is +38 and +20.
-      const centreX = Number(seat.getAttribute('x')) + 38;
-      const centreY = Number(seat.getAttribute('y')) + 20;
-
-      // Route starts at Entrance (280, 295), moves up the center aisle at x=280,
-      // and turns directly into the target seat. It never overlaps any other seat!
-      const route = 'M 280 295 L 280 ' + centreY + ' L ' + centreX + ' ' + centreY;
-      document.getElementById('route').setAttribute('d', route);
-    }
-
-    function setGuideState(state) {
-      const card = document.getElementById('guide-card');
-      if (card) {
-        card.setAttribute('data-state', state);
-      }
-    }
-
-    function setReaderIcon(type) {
-      const icon = document.getElementById('reader-icon');
-      if (!icon) { return; }
-      const map = { ok: '✅', warn: '⚠️', error: '❌' };
-      icon.textContent = map[type] || '📡';
-    }
-
-    function showTicket(state) {
-      currentState = state;
-      hostAvailable = true;
-      removeRoute(); // Never retain the previous visitor's destination.
-      let message = 'Ticket scanning is unavailable.';
-      let readerMessage = 'Reader offline / unknown';
-      let nextAction = 'Ask an organiser to check Arduino power and its connection to IFI7386-G2. Scan again when the reader is online.';
-      setGuideState('error');
-      setReaderIcon('error');
-
-      if (state.reader.online) {
-        if (state.reader.ready) {
-          readerMessage = 'Reader initialised; scan a card to check.';
-          message = 'Ready for a ticket.';
-          nextAction = 'Hold one ticket card near the reader. Remove it before scanning again.';
-          setGuideState('ready');
-          setReaderIcon('ok');
-        } else {
-          readerMessage = 'Reader error reported';
-          nextAction = 'Ask an organiser to check the reader and restart it. Try your ticket again when it is ready.';
-          setGuideState('error');
-          setReaderIcon('warn');
-        }
-      }
-      document.getElementById('reader').textContent = readerMessage;
-      latestTicketTime = null;
-      if (state.ticket !== null) {
-        latestTicketTime = state.ticket.at;
-        if (state.ticket.at !== clearedTicketTime && state.reader.online && state.reader.ready) {
-          if (state.ticket.known) {
-            message = 'Seat ' + state.ticket.seat + '. ' + state.ticket.route;
-            nextAction = 'Follow the highlighted route to seat ' + state.ticket.seat + '. Clear the display for the next visitor.';
-            drawRoute(state.ticket.seat);
-            setGuideState('success');
-          } else {
-            message = 'Unknown ticket. Please ask an organiser.';
-            nextAction = 'No seat is assigned to this ticket. Ask an organiser to check it before entering.';
-            setGuideState('unknown');
-          }
-        }
-      }
-      document.getElementById('guide').textContent = message;
-      document.getElementById('next-action').textContent = nextAction;
-    }
-
-    function showHostError() {
-      hostAvailable = false;
-      const net = document.getElementById('network');
-      net.textContent = 'Host unavailable. Check Wi-Fi and server.';
-      net.setAttribute('data-ok', 'false');
-      document.getElementById('reader').textContent = 'Reader status unknown';
-      document.getElementById('guide').textContent = 'Ticket guidance is unavailable.';
-      document.getElementById('next-action').textContent = 'Ask an organiser to restore the Pi hotspot and restart the server. Wait for Host connected, then scan your ticket again.';
-      setGuideState('error');
-      setReaderIcon('error');
-      removeRoute();
-    }
-
-    async function refresh() {
-      try {
-        const response = await fetch('/api/state', { signal: AbortSignal.timeout(2500) });
-        if (!response.ok) {
-          throw new Error('Host returned an error');
-        }
-        const state = await response.json();
-        const net = document.getElementById('network');
-        net.textContent = 'Host connected';
-        net.setAttribute('data-ok', 'true');
-        showTicket(state);
-      } catch (error) {
-        showHostError();
-      } finally {
-        setTimeout(refresh, 1000);
-      }
-    }
-    refresh();
-  </script>
 </body>
+
 </html>

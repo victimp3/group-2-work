@@ -1,0 +1,1719 @@
+
+/* ==========================================
+   TICKET GUIDANCE KIOSK
+   Complete Responsive Stylesheet
+   ========================================== */
+
+
+/* ==========================================
+   1. ROOT VARIABLES
+   ========================================== */
+
+:root {
+    --navy: #294776;
+    --navy-dark: #203b65;
+
+    --blue-light: #d7e8fa;
+    --blue-pale: #f3f8fd;
+    --blue-soft: #eaf2f8;
+
+    --green: #aee9bd;
+    --green-light: #e5f7eb;
+    --green-dark: #75b889;
+
+    --yellow: #f5c44e;
+
+    --text: #294776;
+    --text-light: #71869e;
+
+    --white: #ffffff;
+    --background: #edf3f8;
+
+    --border: #c9d9e9;
+
+    --shadow:
+        0 8px 28px rgba(41, 71, 118, 0.08);
+
+    --header-height: 64px;
+}
+
+
+/* ==========================================
+   2. RESET
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--blue-pale);
+    color: var(--text);
+
+    overflow: hidden;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--green-dark);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   3. MAIN APPLICATION
+   ========================================== */
+
+.app-shell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   4. TOP HEADER
+   ========================================== */
+
+.topbar,
+.app-header,
+header.site-header {
+    height: var(--header-height);
+    min-height: var(--header-height);
+
+    width: 100%;
+
+    padding: 0 clamp(18px, 5vw, 65px);
+
+    background: var(--navy);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--white);
+
+    z-index: 10;
+}
+
+
+/* Brand */
+
+.brand,
+.logo-container {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.status-dot,
+.brand-dot {
+    width: 13px;
+    height: 13px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   5. LANGUAGE SELECTOR
+   ========================================== */
+
+.language-switcher,
+.language-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 4px;
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+
+    border-radius: 50px;
+
+    background: transparent;
+
+    flex-shrink: 0;
+}
+
+.language-switcher button,
+.language-selector button,
+[data-lang] {
+    min-width: 54px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.language-switcher button.active,
+.language-selector button.active,
+[data-lang].active {
+    background: var(--blue-light);
+
+    color: var(--navy);
+}
+
+.language-switcher button:hover,
+.language-selector button:hover,
+[data-lang]:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.language-switcher button.active:hover,
+[data-lang].active:hover {
+    background: var(--blue-light);
+}
+
+
+/* ==========================================
+   6. SCREEN BASE
+   ========================================== */
+
+.screen {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   7. FIRST SCREEN — HOME
+   ========================================== */
+
+#homeScreen {
+    justify-content: space-between;
+
+    background: #f5faff;
+
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.home-screen {
+    justify-content: space-between;
+}
+
+
+/* Main home content */
+
+.home-content,
+.home-main,
+.home-container {
+    width: 100%;
+
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding:
+        clamp(10px, 2vh, 22px)
+        20px;
+
+    gap: clamp(8px, 1.7vh, 18px);
+}
+
+
+/* Main heading */
+
+#homeScreen h1,
+.home-title {
+    color: var(--navy);
+
+    font-size: clamp(36px, 6.2vh, 76px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    margin: 0;
+}
+
+
+/* Subtitle */
+
+.home-subtitle,
+#homeScreen .subtitle {
+    font-size: clamp(17px, 2.7vh, 30px);
+
+    font-weight: 700;
+
+    color: var(--navy);
+
+    line-height: 1.25;
+
+    margin-bottom: clamp(3px, 1vh, 12px);
+
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   8. NFC SCAN BUTTON
+   ========================================== */
+
+.nfc-button,
+#scanButton {
+    width: clamp(130px, 23vh, 210px);
+    height: clamp(130px, 23vh, 210px);
+
+    min-width: 0;
+    min-height: 0;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 10px solid var(--green);
+
+    background: var(--green-light);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: clamp(3px, 1vh, 12px) auto;
+
+    color: var(--navy);
+
+    box-shadow: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* NFC icon */
+
+.nfc-button svg,
+#scanButton svg,
+.nfc-icon,
+.scan-icon {
+    width: 52%;
+    height: 52%;
+
+    max-width: 105px;
+    max-height: 105px;
+
+    display: block;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    overflow: visible;
+}
+
+.nfc-button:hover,
+#scanButton:hover {
+    background: #d9f4e1;
+
+    border-color: var(--green-dark);
+
+    transform: scale(1.035);
+}
+
+.nfc-button:active,
+#scanButton:active {
+    transform: scale(0.97);
+}
+
+
+/* NFC icon strokes */
+
+.nfc-button svg *,
+#scanButton svg * {
+    vector-effect: non-scaling-stroke;
+}
+
+
+/* Scanning instruction */
+
+.scan-hint,
+.scan-instruction,
+#homeScreen .scan-hint {
+    font-size: clamp(14px, 2.1vh, 21px);
+
+    line-height: 1.3;
+
+    color: var(--navy);
+
+    font-weight: 400;
+
+    margin: 0;
+
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   9. OR DIVIDER
+   ========================================== */
+
+.or-divider,
+.divider-or {
+    width: min(100%, 620px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    color: var(--navy);
+
+    font-size: clamp(15px, 2vh, 21px);
+
+    font-weight: 800;
+
+    margin: clamp(3px, 1vh, 10px) 0;
+}
+
+.or-divider::before,
+.or-divider::after,
+.divider-or::before,
+.divider-or::after {
+    content: "";
+
+    height: 2px;
+
+    flex: 1;
+
+    background: var(--border);
+}
+
+
+/* ==========================================
+   10. MANUAL ENTRY BUTTON
+   ========================================== */
+
+.manual-button,
+#manualOpen,
+.manual-entry-button {
+    width: min(100%, 650px);
+
+    min-height: clamp(58px, 10vh, 84px);
+
+    padding: 12px 22px;
+
+    border: 3px solid var(--navy);
+
+    border-radius: 20px;
+
+    background: var(--blue-light);
+
+    color: var(--navy);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    font-size: clamp(17px, 2.7vh, 28px);
+
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.manual-button svg,
+#manualOpen svg {
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+}
+
+.manual-button:hover,
+#manualOpen:hover {
+    background: #c5ddf5;
+}
+
+.manual-button:active,
+#manualOpen:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   11. HELP BUTTON
+   ========================================== */
+
+.help-button,
+#helpOpen {
+    min-height: 52px;
+
+    padding: 10px 25px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: var(--blue-light);
+
+    color: var(--navy);
+
+    font-size: clamp(15px, 2vh, 19px);
+
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    transition: background 0.2s ease;
+}
+
+.help-button svg,
+#helpOpen svg {
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+}
+
+.help-button:hover,
+#helpOpen:hover {
+    background: #c5ddf5;
+}
+
+
+/* ==========================================
+   12. HOME FOOTER
+   ========================================== */
+
+.home-footer,
+footer.home-footer {
+    width: 100%;
+
+    min-height: clamp(54px, 9vh, 78px);
+
+    flex-shrink: 0;
+
+    padding: 10px 20px;
+
+    background: var(--blue-light);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    color: var(--navy);
+
+    font-size: clamp(12px, 1.7vh, 16px);
+
+    line-height: 1.3;
+
+    text-align: left;
+}
+
+.home-footer svg {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+}
+
+.home-footer p {
+    max-width: 420px;
+}
+
+.home-footer::before,
+.home-footer::after {
+    content: "";
+
+    width: 2px;
+    height: 65%;
+
+    background: var(--navy);
+
+    opacity: 0.65;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   13. SECOND SCREEN — MAP
+   ========================================== */
+
+#mapScreen {
+    justify-content: center;
+
+    padding:
+        clamp(8px, 1.5vh, 16px)
+        clamp(12px, 3vw, 40px);
+
+    background: var(--background);
+
+    overflow: hidden;
+}
+
+.map-screen {
+    justify-content: center;
+}
+
+
+/* Main map card */
+
+.map-card,
+.seating-card,
+.map-container {
+    width: min(100%, 1120px);
+
+    height: 100%;
+    max-height: 100%;
+
+    min-height: 0;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    padding: clamp(12px, 2vh, 22px);
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: clamp(8px, 1.4vh, 15px);
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   14. MAP HEADER
+   ========================================== */
+
+.map-header {
+    width: 100%;
+
+    min-height: 32px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.map-header h2,
+.map-title {
+    color: var(--text-light);
+
+    font-size: clamp(12px, 1.7vh, 17px);
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   15. MAP LEGEND
+   ========================================== */
+
+.map-legend,
+.legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(12px, 2vw, 25px);
+
+    flex-wrap: wrap;
+
+    color: var(--navy);
+
+    font-size: clamp(11px, 1.6vh, 15px);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.legend-seat,
+.seat-indicator {
+    width: 15px;
+    height: 15px;
+
+    border-radius: 4px;
+
+    background: var(--yellow);
+
+    border: 1px solid var(--navy);
+
+    flex-shrink: 0;
+}
+
+.legend-route {
+    width: 27px;
+
+    border-top: 4px dashed #3869b5;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   16. SEATING MAP
+   ========================================== */
+
+.map-visual,
+.map-area {
+    width: 100%;
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background: #eef5f9;
+}
+
+
+/* Map SVG container */
+
+#seatMap,
+.map-svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    min-height: 0;
+
+    object-fit: contain;
+
+    overflow: hidden;
+}
+
+
+/* When script inserts SVG inside a DIV */
+
+#seatMap svg,
+.map-svg svg {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    overflow: visible;
+}
+
+
+/* Route line */
+
+.route-path {
+    fill: none;
+
+    stroke: #3869b5;
+
+    stroke-width: 8;
+
+    stroke-dasharray: 13 13;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ==========================================
+   17. SEAT INFORMATION
+   ========================================== */
+
+.seat-info,
+.seat-details,
+.route-information {
+    width: 100%;
+
+    min-height: 0;
+
+    flex-shrink: 0;
+
+    padding: clamp(10px, 1.7vh, 17px);
+
+    border-left: 6px solid var(--green-dark);
+
+    border-radius: 14px;
+
+    background: var(--green-light);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.seat-info-main {
+    min-width: 0;
+}
+
+.seat-info h3,
+.seat-details h3 {
+    color: var(--navy);
+
+    font-size: clamp(16px, 2.2vh, 23px);
+
+    font-weight: 800;
+
+    margin: 4px 0;
+}
+
+.seat-info p,
+.seat-details p {
+    color: var(--navy);
+
+    font-size: clamp(12px, 1.7vh, 16px);
+
+    line-height: 1.4;
+}
+
+.seat-info-label {
+    color: #64816d;
+
+    font-size: clamp(10px, 1.4vh, 13px);
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+
+/* Route explanation */
+
+.route-description,
+.route-note {
+    max-width: 280px;
+
+    color: #587464;
+
+    font-size: clamp(11px, 1.6vh, 15px);
+
+    line-height: 1.45;
+}
+
+
+/* ==========================================
+   18. MAP ACTION BUTTONS
+   ========================================== */
+
+.map-actions,
+.map-buttons {
+    width: 100%;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.map-actions button,
+.map-buttons button {
+    min-height: clamp(42px, 6.5vh, 56px);
+
+    padding: 10px 25px;
+
+    border-radius: 13px;
+
+    font-size: clamp(13px, 1.8vh, 17px);
+
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Print */
+
+#printButton {
+    background: var(--navy);
+
+    border: 2px solid var(--navy);
+
+    color: var(--white);
+}
+
+#printButton:hover {
+    background: var(--navy-dark);
+}
+
+
+/* New ticket */
+
+#newTicketButton {
+    background: var(--blue-light);
+
+    border: 2px solid var(--border);
+
+    color: var(--navy);
+}
+
+#newTicketButton:hover {
+    background: #c5ddf5;
+}
+
+#printButton:active,
+#newTicketButton:active {
+    transform: scale(0.97);
+}
+
+
+/* ==========================================
+   19. MODALS
+   ========================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background: rgba(24, 43, 70, 0.55);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    width: min(100%, 480px);
+
+    max-height: calc(100% - 20px);
+
+    overflow-y: auto;
+
+    padding: clamp(22px, 4vh, 35px);
+
+    background: var(--white);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.18);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    color: var(--navy);
+}
+
+.modal-content h2 {
+    font-size: clamp(21px, 3vh, 28px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+.modal-content p {
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   20. MANUAL INPUT
+   ========================================== */
+
+/* Form layout */
+
+#manualForm {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 14px;
+
+    margin: 0;
+}
+
+
+/* Input label */
+
+#manualForm label {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+/* Seat input */
+
+#seatInput,
+.modal-content input {
+    width: 100%;
+
+    height: 58px;
+
+    padding: 0 18px;
+
+    border: 2px solid var(--border);
+
+    border-radius: 12px;
+
+    background: var(--blue-pale);
+
+    color: var(--navy);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+#seatInput:focus,
+.modal-content input:focus {
+    border-color: var(--navy);
+
+    outline: none;
+}
+
+#seatInput::placeholder {
+    color: #9aabc0;
+
+    font-weight: 400;
+
+    opacity: 1;
+}
+
+
+/* Input error */
+
+.input-error {
+    border-color: #d9534f !important;
+}
+
+#inputError {
+    color: #c63e3e;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    margin: 0;
+}
+
+
+/* Find My Seat button */
+
+#manualSubmit {
+    position: static;
+
+    align-self: flex-start;
+
+    min-width: 170px;
+
+    min-height: 48px;
+
+    margin: 4px 0 0;
+
+    padding: 10px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--navy);
+
+    color: var(--white);
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+#manualSubmit:hover {
+    background: var(--navy-dark);
+}
+
+#manualSubmit:active {
+    transform: scale(0.98);
+}
+
+
+/* Modal buttons */
+
+.modal-content button {
+    min-height: 48px;
+
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--navy);
+
+    color: var(--white);
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.modal-content button:hover {
+    background: var(--navy-dark);
+}
+
+
+/* Cancel button */
+
+#manualCancel {
+    align-self: flex-start;
+
+    background: var(--blue-light);
+
+    color: var(--navy);
+}
+
+#manualCancel:hover {
+    background: #c5ddf5;
+}
+
+
+/* Help close button */
+
+#helpClose {
+    align-self: flex-start;
+}
+
+
+/* ==========================================
+   21. TOAST NOTIFICATION
+   ========================================== */
+
+#toast,
+.toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    z-index: 200;
+
+    max-width: calc(100% - 30px);
+
+    padding: 13px 24px;
+
+    border-radius: 14px;
+
+    background: var(--navy);
+
+    color: var(--white);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.2s ease;
+}
+
+#toast.show,
+.toast.show {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   22. RESPONSIVE — SMALLER HEIGHTS
+   ========================================== */
+
+@media (max-height: 760px) {
+
+    :root {
+        --header-height: 55px;
+    }
+
+    .home-content {
+        gap: 8px;
+
+        padding: 8px 15px;
+    }
+
+    #homeScreen h1,
+    .home-title {
+        font-size: clamp(32px, 5.5vh, 52px);
+    }
+
+    .home-subtitle {
+        font-size: clamp(16px, 2.4vh, 23px);
+    }
+
+    .nfc-button,
+    #scanButton {
+        width: clamp(115px, 19vh, 160px);
+        height: clamp(115px, 19vh, 160px);
+
+        border-width: 8px;
+    }
+
+    .manual-button,
+    #manualOpen {
+        min-height: 55px;
+
+        font-size: 18px;
+    }
+
+    .help-button,
+    #helpOpen {
+        min-height: 43px;
+    }
+
+    .home-footer {
+        min-height: 48px;
+    }
+
+    .map-card {
+        gap: 7px;
+
+        padding: 10px;
+    }
+
+    .map-visual {
+        border-radius: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   23. RESPONSIVE — VERY SMALL HEIGHTS
+   ========================================== */
+
+@media (max-height: 620px) {
+
+    :root {
+        --header-height: 48px;
+    }
+
+    .home-content {
+        gap: 5px;
+
+        padding: 5px 12px;
+    }
+
+    #homeScreen h1,
+    .home-title {
+        font-size: 34px;
+    }
+
+    .home-subtitle {
+        font-size: 16px;
+    }
+
+    .nfc-button,
+    #scanButton {
+        width: 105px;
+        height: 105px;
+
+        border-width: 7px;
+    }
+
+    .scan-hint {
+        font-size: 13px;
+    }
+
+    .manual-button,
+    #manualOpen {
+        min-height: 45px;
+
+        padding: 8px 14px;
+
+        font-size: 15px;
+    }
+
+    .help-button,
+    #helpOpen {
+        min-height: 38px;
+
+        padding: 6px 15px;
+
+        font-size: 13px;
+    }
+
+    .home-footer {
+        min-height: 40px;
+
+        font-size: 11px;
+    }
+
+    .map-card {
+        padding: 7px;
+
+        gap: 5px;
+    }
+
+    .seat-info {
+        padding: 7px 10px;
+    }
+
+    .map-actions button {
+        min-height: 36px;
+
+        padding: 6px 15px;
+    }
+
+}
+
+
+/* ==========================================
+   24. RESPONSIVE — MOBILE / NARROW SCREENS
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    .topbar,
+    .app-header,
+    header.site-header {
+        padding: 0 14px;
+    }
+
+    .brand {
+        font-size: 13px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .language-switcher button,
+    [data-lang] {
+        min-width: 39px;
+
+        height: 34px;
+
+        padding: 0 7px;
+
+        font-size: 12px;
+    }
+
+    .home-content {
+        padding: 12px;
+    }
+
+    #homeScreen h1 {
+        font-size: clamp(32px, 8vw, 48px);
+    }
+
+    .home-subtitle {
+        font-size: 17px;
+    }
+
+    .manual-button,
+    #manualOpen {
+        width: 100%;
+
+        gap: 12px;
+
+        font-size: 16px;
+    }
+
+    .home-footer {
+        gap: 10px;
+
+        padding: 8px 10px;
+    }
+
+    .home-footer svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    #mapScreen {
+        padding: 7px;
+    }
+
+    .map-card {
+        border-radius: 14px;
+
+        padding: 9px;
+    }
+
+    .map-header {
+        flex-wrap: wrap;
+    }
+
+    .map-legend {
+        gap: 9px;
+    }
+
+    .seat-info {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 7px;
+    }
+
+    .route-description {
+        max-width: none;
+    }
+
+    .map-actions {
+        gap: 8px;
+    }
+
+    .map-actions button {
+        flex: 1;
+
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   25. RESPONSIVE — VERY NARROW SCREENS
+   ========================================== */
+
+@media (max-width: 420px) {
+
+    .topbar {
+        padding: 0 9px;
+    }
+
+    .brand {
+        gap: 6px;
+
+        font-size: 10px;
+
+        letter-spacing: 0.3px;
+    }
+
+    .status-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .language-switcher {
+        gap: 2px;
+
+        padding: 3px;
+    }
+
+    .language-switcher button,
+    [data-lang] {
+        min-width: 32px;
+
+        height: 31px;
+
+        padding: 0 5px;
+
+        font-size: 11px;
+    }
+
+    .home-footer {
+        gap: 7px;
+    }
+
+    .home-footer::before,
+    .home-footer::after {
+        display: none;
+    }
+
+    .map-actions button {
+        padding: 8px 7px;
+
+        font-size: 11px;
+    }
+
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        padding: 22px 18px;
+
+        gap: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   26. PRINT STYLES
+   ========================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: auto;
+
+        overflow: visible;
+
+        background: #ffffff !important;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .app-shell {
+        width: 100%;
+        height: auto;
+
+        overflow: visible;
+    }
+
+    main {
+        width: 100%;
+        height: auto;
+
+        overflow: visible;
+    }
+
+    .topbar,
+    .app-header,
+    header.site-header,
+    #homeScreen,
+    .map-header,
+    .map-actions,
+    .map-buttons,
+    #toast,
+    .modal {
+        display: none !important;
+    }
+
+    #mapScreen {
+        display: flex !important;
+
+        width: 100%;
+        height: auto;
+
+        padding: 0;
+
+        overflow: visible;
+
+        background: #ffffff !important;
+    }
+
+    .map-card,
+    .seating-card,
+    .map-container {
+        width: 100%;
+
+        height: auto;
+        max-height: none;
+
+        padding: 15px;
+
+        box-shadow: none;
+
+        border: 1px solid #c9d9e9;
+
+        overflow: visible;
+    }
+
+    .map-visual,
+    .map-area {
+        width: 100%;
+
+        height: auto;
+
+        overflow: visible;
+    }
+
+    #seatMap,
+    .map-svg {
+        width: 100%;
+        height: auto;
+
+        max-height: none;
+    }
+
+    #seatMap svg,
+    .map-svg svg {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .seat-info {
+        margin-top: 15px;
+
+        break-inside: avoid;
+    }
+
+}
+
+
+/* ==========================================
+   END OF STYLESHEET
+   ========================================== */

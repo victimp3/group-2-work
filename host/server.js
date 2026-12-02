@@ -96,6 +96,30 @@ async function handleRequest(request, response) {
     reply(response, 200, snapshot());
     return;
   }
+  // Serve the UI's CSS and JavaScript files.
+if (
+  request.method === 'GET' &&
+  (endpoint === '/styles.css' || endpoint === '/script.js')
+) {
+  const asset = endpoint === '/styles.css'
+    ? { file: 'styles.css', type: 'text/css; charset=utf-8' }
+    : { file: 'script.js', type: 'text/javascript; charset=utf-8' };
+
+  try {
+    const content = fs.readFileSync(path.join(__dirname, asset.file));
+
+    response.writeHead(200, {
+      'Content-Type': asset.type,
+      'Cache-Control': 'no-store'
+    });
+
+    response.end(content);
+  } catch (error) {
+    reply(response, 404, { error: 'ASSET_NOT_FOUND' });
+  }
+
+  return;
+}
   // POST brings new data from Arduino.
   const known = ['/api/reader', '/api/ticket'];
   if (request.method !== 'POST' || !known.includes(endpoint)) {
